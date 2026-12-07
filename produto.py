@@ -59,8 +59,6 @@ class ProdutoPerecivel(Produto):
     status = "Vencido" if self.esta_vencido() else "No prazo"
     print(f"Status: {status}")
 
-
-# Testando o código
 p1 = Produto("Fubá", "Alimentos", 2.99, 20)
 p2 = Produto("Caneta", "Papelaria", 1.99, 30)
 
@@ -73,3 +71,35 @@ print("-" * 20)
 
 pp1 = ProdutoPerecivel("Macarrão", "Alimentos", 5.50, 10, date(2026, 10, 20))
 pp1.exibir_informacoes()
+
+class Produto:
+    def __init__(self, nome, preco):
+        self.__nome = nome
+        self.__preco = preco
+
+    def get_nome(self):
+        return self.__nome
+
+    def get_preco(self):
+        return self.__preco
+
+    def exibir_detalhes(self):
+        return f"Produto: {self.__nome} | Preço: R$ {self.__preco:.2f}"
+
+class Eletronico(Produto):
+    def __init__(self, nome, preco, garantia_meses):
+
+        super().__init__(nome, preco)
+        self.__garantia_meses = garantia_meses
+
+    def get_garantia_meses(self):
+        return self.__garantia_meses
+
+    def exibir_detalhes(self):
+    
+        detalhes_base = super().exibir_detalhes()
+        return f"{detalhes_base} | Garantia: {self.__garantia_meses} meses"
+
+notebook = Eletronico("Notebook Dell", 4500.00, 12)
+print(notebook.exibir_detalhes())
+print(f"Garantia isolada: {notebook.get_garantia_meses()} meses")
